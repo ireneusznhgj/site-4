@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WESTBROOK STUDIOS | Motion Picture & Interactive Media</title>
+    <meta name="description" content="Premier motion picture, video production, and interactive software publishing studio. Crafting cinematic and digital experiences.">
+    <style>
+        /* DESIGN SYSTEM: CINEMATIC PREMIUM */
+        :root {
+            --bg-base: #050505;         /* Deep Cinema Black */
+            --bg-panel: #111111;        /* Dark Slate */
+            --accent-gold: #D4AF37;     /* Classic Gold */
+            --accent-glow: #FDE68A;     /* Soft Light Gold */
+            --text-main: #F8FAFC;       /* Crisp White */
+            --text-muted: #9CA3AF;      /* Muted Silver */
+            --border-light: rgba(212, 175, 55, 0.2);
+            
+            --font-display: 'Playfair Display', 'Georgia', serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'Courier New', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Abstract Film Grain / Spotlight Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Cinematic Lens/Aperture Icon */
+        .logo-icon {
+            width: 32px; height: 32px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        .logo-icon::before {
+            content: '';
+            width: 12px; height: 12px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+        }
+
+        .nav-links { display: flex; gap: 40px; font-weight: 400; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px;}
+        .nav-links a { text-decoration: none; color: var(--text-muted); transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        .btn-nav {
+            background: transparent;
+            color: var(--accent-gold) !important;
+            padding: 10px 28px;
+            border: 1px solid var(--accent-gold);
+            transition: all 0.3s;
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+        }
+        .btn-nav:hover { background: var(--accent-gold); color: var(--bg-base) !important; box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+
+        /* --- HERO SECTION --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 5% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--accent-gold);
+            padding-bottom: 5px;
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 6vw, 5.5rem);
+            line-height: 1.05;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .text-gold {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 550px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-gold), #AA8C2C);
+            color: var(--bg-base);
+            padding: 20px 45px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* Abstract Film/Screen Graphic */
+        .hero-graphic {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screen-panel {
+            width: 400px; height: 260px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-light);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9), inset 0 0 30px rgba(0,0,0,0.5);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+
+        .screen-panel::before {
+            content: '';
+            position: absolute;
+            width: 150%; height: 150%;
+            background: conic-gradient(from 90deg at 50% 50%, transparent 0%, rgba(212, 175, 55, 0.1) 50%, transparent 100%);
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .screen-inner {
+            width: 95%; height: 90%;
+            background: #000;
+            z-index: 3;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+
+        .play-btn {
+            width: 60px; height: 60px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        .play-btn::after {
+            content: ''; border-left: 15px solid var(--accent-gold); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 5px;
+        }
+
+        /* --- OPERATIONS GRID --- */
+        .section {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--text-main);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 50px 40px;
+            transition: all 0.4s;
+            position: relative;
+            text-align: center;
+        }
+
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--accent-gold); opacity: 0; transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border-light);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+        }
+        .service-card:hover::before { opacity: 1; }
+
+        .card-icon {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            display: inline-block;
+            font-style: italic;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* --- APP PROMO (CRITICAL FOR GOOGLE PLAY CONSOLE) --- */
+        .app-promo {
+            background: linear-gradient(135deg, var(--bg-panel) 0%, #020202 100%);
+            border: 1px solid var(--border-light);
+            padding: 100px 5%;
+            margin: 80px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-text { position: relative; z-index: 1; }
+
+        .app-text h2 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .app-list { list-style: none; margin: 40px 0; }
+        .app-list li {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .app-list li::before {
+            content: '✦';
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        /* Cinematic Mobile Mockup */
+        .mockup-phone {
+            width: 100%;
+            max-width: 320px;
+            height: 620px;
+            margin: 0 auto;
+            background: #000;
+            border: 4px solid #333;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.15);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        .phone-screen {
+            flex: 1;
+            background: var(--bg-base);
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .ui-header {
+            padding: 30px 20px 20px;
+            background: transparent;
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--text-main);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .ui-content {
+            padding: 0 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .video-banner {
+            height: 180px;
+            background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23111"/></svg>');
+            background-size: cover;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .mini-play { width: 40px; height: 40px; border: 1px solid var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;}
+        .mini-play::after { content: ''; border-left: 10px solid var(--accent-gold); border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 3px;}
+
+        .ui-module {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .ui-module-title { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent-gold); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;}
+        .ui-module-val { font-size: 1rem; color: var(--text-main); font-weight: 300;}
+
+        .ui-btn {
+            margin-top: auto;
+            background: var(--text-main);
+            color: var(--bg-base);
+            text-align: center;
+            padding: 16px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+        }
+
+        /* --- VERIFICATION REGISTRY --- */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .data-panel {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            padding: 50px;
+            position: relative;
+        }
+
+        .data-row {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .data-value {
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            font-weight: 400;
+            line-height: 1.6;
+            font-family: var(--font-display);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            font-family: var(--font-body);
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020202;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 100px 5% 40px;
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .footer-col h4 {
+            color: var(--accent-gold);
+            font-family: var(--font-display);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            font-weight: 300;
+        }
+        .footer-col a:hover { color: var(--text-main); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #555;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid, .app-promo, .registry-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero-graphic { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            WESTBROOK STUDIOS
+        </div>
+        <div class="nav-links">
+            <a href="#services">Productions</a>
+            <a href="#app">Interactive</a>
+            <a href="#registry">Identity</a>
+            <a href="#contact" class="btn-nav">Studio Login</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-grid">
+            <div>
+                <div class="hero-tag">Motion Picture & Software Publishing</div>
+                <h1>Defining Modern <br><span class="text-gold">Cinematic Experiences</span>.</h1>
+                <p>WESTBROOK STUDIOS is a premier production house and software publisher. We create award-winning film content and immersive interactive digital media.</p>
+                <a href="#publishing" class="btn-primary">View Portfolio</a>
+            </div>
+            
+            <div class="hero-graphic">
+                <div class="screen-panel">
+                    <div class="screen-inner">
+                        <div class="play-btn"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>Studio Capabilities</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-icon">I.</div>
+                <h3>Motion Picture & Video</h3>
+                <p>Leading the Motion Picture and Video Industries through high-end film production, television series development, and global content distribution.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">II.</div>
+                <h3>Software Publishers</h3>
+                <p>Operating as official Software Publishers. We develop and distribute interactive companion apps, AR experiences, and specialized digital media.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">III.</div>
+                <h3>Specialized Design</h3>
+                <p>Providing elite Specialized Design Services, encompassing cinematic visual effects, graphic design for entertainment, and digital advertising.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="publishing" class="section" style="padding-top: 0; border: none;">
+        <div class="app-promo">
+            <div class="app-text">
+                <div class="hero-tag" style="border-bottom: none; border-left: 2px solid var(--accent-gold); padding-left: 10px;">Google Play Developer Entity</div>
+                <h2>Westbrook Interactive Hub</h2>
+                <p style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 20px; font-weight: 300;">
+                    To extend our cinematic universes into the digital realm, <strong>WESTBROOK STUDIOS operates as an official Software Publisher on mobile platforms.</strong>
+                </p>
+                <p style="color: var(--text-muted); line-height: 1.8; font-weight: 300;">
+                    The <em>Westbrook Interactive Hub</em> app serves as a premium portal for our audiences. Users can access exclusive behind-the-scenes video content, interactive AR features tied to our film releases, and proprietary digital media directly on their Android devices.
+                </p>
+                
+                <ul class="app-list">
+                    <li>Exclusive Video Streaming: Access premium motion picture content.</li>
+                    <li>Interactive AR: Augmented reality features for cinematic universes.</li>
+                    <li>Digital Software Distribution: Official publisher of proprietary media apps.</li>
+                    <li>Global Reach: Seamless content delivery via the Google Play ecosystem.</li>
+                </ul>
+            </div>
+            
+            <div class="mockup-phone">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="ui-header">WESTBROOK_HUB</div>
+                    <div class="ui-content">
+                        
+                        <div class="video-banner">
+                            <div class="mini-play"></div>
+                            <div style="font-family: var(--font-display); font-size: 1rem;">EXCLUSIVE TEASER</div>
+                            <span>NOW STREAMING</span>
+                        </div>
+
+                        <div class="ui-module">
+                            <div class="ui-module-title">PUBLISHER</div>
+                            <div class="ui-module-val">Westbrook Studios</div>
+                        </div>
+
+                        <div class="ui-module">
+                            <div class="ui-module-title">SOFTWARE COMPONENT</div>
+                            <div class="ui-module-val" style="color: var(--text-muted); font-family: var(--font-body); font-size: 0.9rem;">Interactive AR Module v2.1</div>
+                        </div>
+
+                        <div class="ui-btn">ACCESS MEDIA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registry" class="section">
+        <div class="section-header">
+            <h2>Corporate Database Registry</h2>
+        </div>
+        <div class="registry-grid">
+            
+            <div class="data-panel">
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">WESTBROOK STUDIOS</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification Profile</span>
+                    <span class="data-value" style="font-size: 0.95rem; line-height: 1.8; font-family: var(--font-body); font-weight: 300;">
+                        • Motion Picture and Video Industries<br>
+                        • Software Publishers<br>
+                        • Specialized Design Services<br>
+                        • Independent Artists, Writers, and Performers<br>
+                        • Advertising and Related Services
+                    </span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Official Developer Endpoint</span>
+                    <span class="data-value" style="text-transform: lowercase;">info@westbrookstudios.info</span>
+                </div>
+            </div>
+
+            <div id="contact">
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 20px;">Studio Inquiries</h3>
+                <p style="color: var(--text-muted); margin-bottom: 40px; font-weight: 300;">Contact our production office to discuss motion picture development, software publishing partnerships, or request app support.</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Name / Organization" required>
+                    <input type="email" placeholder="Corporate Email Address" required>
+                    <textarea placeholder="Describe your inquiry or support request..." rows="4" required></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%; border: 1px solid var(--accent-gold); cursor: pointer; box-shadow: none;">Send Transmission</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px; font-size: 1rem;">
+                    <div class="logo-icon" style="width: 20px; height: 20px; box-shadow: none;"></div>
+                    WESTBROOK STUDIOS
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; font-weight: 300;">Crafting premium motion pictures, specialized design, and interactive software experiences for global audiences.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Digital Platforms</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Status</a></li>
+                    <li><a href="#">Report Software Bug</a></li>
+                    <li><a href="#" style="color: var(--text-main); font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">Media Streaming Status</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">End User License Agreement</a></li>
+                    <li><a href="#">Software Publishing Terms</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Content IP Rights</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 WESTBROOK STUDIOS. Production Systems Online.
+        </div>
+    </footer>
+
+</body>
+</html>
